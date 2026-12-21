@@ -1,0 +1,11 @@
+name = "vulnxsec-academy-admin"
+main = "index.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+SITE_ORIGIN = "https://ezekiel3x.github.io"
+WORKER_URL = "https://REPLACE_WITH_WORKER_URL"
+GH_BRANCH = "main"
+GH_APP_ID = "REPLACE_WITH_GITHUB_APP_ID"
+GH_INSTALLATION_ID = "REPLACE_WITH_GITHUB_APP_INSTALLATION_ID"
+OAUTH_CLIENT_ID = "REPLACE_WITH_OAUTH_APP_CLIENT_ID"

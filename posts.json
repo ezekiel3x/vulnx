@@ -1,0 +1,38 @@
+
+
+
+[
+  
+    {
+      "title"    : "Breaking the PIPE: Abusing PIPE to Shell Installations",
+      "url"      : "https://snakesecurity.org/blog/pipepunisher-exploiting-shell-install-scripts/",
+      "img_url"  : "https://snakesecurity.org/images/posts/pipepunisher-banner.jpg",
+      "date"     : "02 Jul 2025",
+      "description" : "A CyberSecurity deep dive into shell installer abuse using PipePunisher. Learn how common install patterns like PIPE to Shell using curl and wget can open the door to attackers."
+    },
+  
+    {
+      "title"    : "ANDRAX-NG v1002 PRE-STABLE",
+      "url"      : "https://snakesecurity.org/blog/andrax-ng-v1002-pre-stable/",
+      "img_url"  : "https://snakesecurity.org/images/posts/andrax-ng-v1002-pre-stable.png",
+      "date"     : "19 Jun 2025",
+      "description" : "This is the PRE-STABLE version of ANDRAX-NG, this will be the last version before v1 STABLE, this version has significant improvements in performance, functionality and tools!"
+    },
+  
+    {
+      "title"    : "Shadow-Spotter Next Gen Content Discovery",
+      "url"      : "https://snakesecurity.org/blog/shadow-spotter-next-gen-content-discovery/",
+      "img_url"  : "https://snakesecurity.org/images/posts/shadow-spotter-post-banner.png",
+      "date"     : "18 Apr 2025",
+      "description" : "A comprehensive Shadow-Spotter guide for beginners that serves as a jump-start including an introduction to Content Discovery."
+    },
+  
+    {
+      "title"    : "ANDRAX-NG v1001 UNSTABLE",
+      "url"      : "https://snakesecurity.org/blog/andrax-ng-v1-earthquake/",
+      "img_url"  : "https://snakesecurity.org/images/posts/andrax-ng-v1-banner.jpg",
+      "date"     : "14 Apr 2025",
+      "description" : "We are proud to announce the first UNSTABLE version of ANDRAX-NG, you can test this build before the final version is released."
+    }
+  
+]

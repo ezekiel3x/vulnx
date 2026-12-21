@@ -1,0 +1,89 @@
+# ---- Mulai .htaccess untuk snakesecurity.id & andrax.snakesecurity.id ----
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1) Canonical host:
+    #    Jika host bukan snakesecurity.id atau andrax.snakesecurity.id, arahkan ke https://snakesecurity.id
+    RewriteCond %{HTTP_HOST} !^(snakesecurity\.id|andrax\.snakesecurity\.id)$ [NC]
+    RewriteRule ^ https://snakesecurity.id%{REQUEST_URI} [L,R=301]
+
+    # 2) Force HTTPS (untuk hosts yang valid)
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP_HOST} ^(snakesecurity\.id|www\.snakesecurity\.id|andrax\.snakesecurity\.id)$ [NC]
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+    # 3) Redirect www.snakesecurity.id -> snakesecurity.id (canonical)
+    RewriteCond %{HTTP_HOST} ^www\.(snakesecurity\.id)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
+
+    # 4) Jika menggunakan subfolder untuk andrax (opsional)
+    #    Jika Anda ingin melayani andrax.snakesecurity.id dari /andrax/ dalam satu document root,
+    #    uncomment blok ini. Kalau subdomain memiliki virtual host terpisah, JANGAN pakai blok ini.
+    #
+    #RewriteCond %{HTTP_HOST} ^andrax\.snakesecurity\.id$ [NC]
+    #RewriteCond %{REQUEST_URI} !^/andrax/
+    #RewriteRule ^(.*)$ /andrax/$1 [L,QSA]
+
+    # 5) Clean URLs: jika file/folder tidak ada, kirim ke index.php (framework / router)
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^ index.php [L,QSA]
+</IfModule>
+
+# ---- Keamanan header dan perlindungan file ----
+<IfModule mod_headers.c>
+    # HTTP Strict Transport Security (1 tahun, includeSubDomains; sesuaikan jika perlu)
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set Referrer-Policy "no-referrer-when-downgrade"
+    Header always set X-XSS-Protection "1; mode=block"
+    # Content-Security-Policy dasar (sesuaikan sumber yang Anda pakai: scripts, styles, fonts, img)
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; object-src 'none'; frame-ancestors 'self';"
+</IfModule>
+
+# Lindungi file sensitif
+<FilesMatch "(\.env|\.htaccess|composer\.json|composer\.lock|wp-config\.php|\.git)">
+    Require all denied
+</FilesMatch>
+
+# Cegah listing direktori
+Options -Indexes
+
+# ---- Caching & Compression (jika modul tersedia) ----
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 day"
+
+    # Static
+    ExpiresByType image/jpg "access plus 1 month"
+    ExpiresByType image/jpeg "access plus 1 month"
+    ExpiresByType image/gif "access plus 1 month"
+    ExpiresByType image/png "access plus 1 month"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType application/x-font-ttf "access plus 1 month"
+    ExpiresByType font/opentype "access plus 1 month"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    # Compress teks untuk menghemat bandwidth
+    AddOutputFilterByType DEFLATE text/plain text/html text/xml text/css application/javascript application/json application/xml
+</IfModule>
+
+# ---- Hotlink protection gambar (sederhana) ----
+<IfModule mod_rewrite.c>
+    RewriteCond %{HTTP_REFERER} !^$
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?snakesecurity\.id/ [NC]
+    RewriteCond %{HTTP_REFERER} !^https?://(www\.)?andrax\.snakesecurity\.id/ [NC]
+    RewriteRule \.(jpe?g|png|gif|bmp)$ - [F,NC,L]
+</IfModule>
+
+# ---- Error document (opsional: sesuaikan path) ----
+ErrorDocument 404 /404.html
+# ---- Akhir .htaccess ----
+
